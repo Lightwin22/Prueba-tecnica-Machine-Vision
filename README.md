@@ -1,6 +1,3 @@
-# Prueba-tecnica-Machine-Vision
-Repositorio creado para la realización de la prueba técnica de selección de personal en RS2M
-
 # RS2M · Prueba Técnica de Segmentación de Imágenes
  
 Bienvenido/a a la prueba técnica del área de **Automatización y Visión Artificial de RS2M**.
