@@ -28,7 +28,7 @@ En este repositorio encontrarás todo lo necesario para resolver el desafío: un
 3. Verifica que tienes:
    - Git instalado (`git --version`).
    - Autenticación en GitHub configurada: [SSH](https://docs.github.com/es/authentication/connecting-to-github-with-ssh) o [Personal Access Token](https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
-   - **Python 3.9+** o un compilador **C++17** con **CMake** y **OpenCV**.
+   - Un compilador **C++17** con **CMake** y **OpenCV**.
 ---
  
 ## Flujo de trabajo
@@ -38,17 +38,7 @@ En este repositorio encontrarás todo lo necesario para resolver el desafío: un
 El nombre de la rama debe seguir este formato: `candidato/nombre-apellido` (minúsculas, sin tildes ni espacios).
  
 Ejemplo: `candidato/juan-perez`
- 
-**Opción A — desde la web de GitHub:** abre el selector de ramas (botón `main`), escribe el nombre de tu rama y haz clic en *Create branch candidato/... from main*. Luego clona solo esa rama:
- 
-```bash
-git clone --branch candidato/juan-perez --single-branch \
-    https://github.com/<organizacion>/<repositorio>.git
-cd <repositorio>
-```
- 
-**Opción B — desde la terminal:**
- 
+   
 ```bash
 git clone https://github.com/<organizacion>/<repositorio>.git
 cd <repositorio>
@@ -65,7 +55,7 @@ git add src/
 git commit -m "feat: carga y validacion de imagenes"
  
 git add src/ config.yaml
-git commit -m "feat: segmentacion por Otsu con preprocesamiento CLAHE"
+git commit -m "feat: segmentacion por ... con preprocesamiento ..."
 ```
  
 ### 3. Haz push a tu rama
@@ -86,13 +76,14 @@ Entra a GitHub, selecciona tu rama y confirma que se ven tu código, la carpeta 
  
 Desarrolla un proyecto limpio y modular que cumpla con estas cinco etapas:
  
-| # | Etapa | Qué se espera |
-|---|-------|---------------|
-| 1 | **Carga y validación** | Leer todas las imágenes de `data/images/` con rutas relativas o argumentos de línea de comandos. Validar formato, dimensiones, canales y profundidad de bits. Un archivo ilegible no debe detener el lote. |
-| 2 | **Preprocesamiento** | Aplicar lo que las imágenes requieran (conversión de color, filtrado de ruido, corrección de iluminación, CLAHE, morfología, etc.) y justificarlo. |
-| 3 | **Segmentación** | Implementar al menos un método de tu elección (Otsu, umbral adaptativo, CLAHE + umbral, K-Means, watershed, crecimiento de regiones, GrabCut, aprendizaje automático…). Los parámetros deben ser configurables. Comparar dos o más métodos suma puntos. |
-| 4 | **Resultados y análisis** | Guardar en `output/`, por cada imagen, la máscara y un *overlay* sobre la original. Generar un resumen `.csv` o `.json` con métricas por imagen (área segmentada %, número de regiones, etc.). Si existen máscaras en `data/masks/`, calcular **IoU** y **Dice**. Comentar los casos en que el método falla. |
-| 5 | **Documentación** | Incluir `requirements.txt` (o `CMakeLists.txt`), `.gitignore` y un archivo **`SOLUCION.md`** en la raíz. |
+| #   | Etapa                     | Qué se espera                                                                                                                                                                                              |
+| --- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Carga y validación**    | Leer todas las imágenes de `data/images/` con rutas relativas o argumentos de línea de comandos. Validar formato, dimensiones, canales y profundidad de bits. Un archivo ilegible no debe detener el lote. |
+| 2   | **Preprocesamiento**      | Aplicar lo que las imágenes requieran (conversión de color, filtrado de ruido, corrección de iluminación, morfología, etc.) y justificarlo.                                                                |
+| 3   | **Segmentación**          | Implementar al menos un método de tu elección. Los parámetros deben ser configurables.                                                                                                                     |
+| 4   | **Resultados y análisis** | Guardar en `output/`, por cada imagen, la máscara y un *overlay* sobre la original. Generar un resumen `.csv` o `.json` con métricas por imagen (área segmentada %, número de regiones, etc.).             |
+| 5   | **Documentación**         | Incluir `CMakeLists.txt`, `.gitignore` y un archivo **`SOLUCION.md`** en la raíz.                                                                                                                          |
+|     |                           |                                                                                                                                                                                                            |
  
 ### Estructura esperada de tu rama al entregar
  
@@ -103,7 +94,7 @@ Desarrolla un proyecto limpio y modular que cumpla con estas cinco etapas:
 ├── data/                (no modificar)
 ├── src/                 ← tu código
 ├── output/              ← máscaras, overlays y resumen de métricas
-├── requirements.txt     ← o CMakeLists.txt
+├── CMakeLists.txt       ← Librerias usadas
 ├── .gitignore
 └── SOLUCION.md          ← tu documentación
 ```
@@ -129,23 +120,6 @@ Desarrolla un proyecto limpio y modular que cumpla con estas cinco etapas:
 -  No subas entornos virtuales (`venv/`, `.venv/`), carpetas de compilación (`build/`), cachés (`__pycache__/`) ni archivos pesados innecesarios.
 -  Puedes usar documentación, foros y asistentes de código, siempre que lo declares en `SOLUCION.md`. Deberás poder explicar cada parte de tu código en la defensa.
 ---
- 
-## Evaluación
- 
-| Dimensión | Puntaje |
-|-----------|--------:|
-| 1. Flujo Git y gestión de rama | 10 |
-| 2. Carga y preprocesamiento | 15 |
-| 3. Algoritmo de segmentación | 25 |
-| 4. Resultados y análisis | 15 |
-| 5. Calidad de código y documentación | 20 |
-| 6. Defensa oral y comprensión | 15 |
-| **Total** | **100** |
- 
-Al terminar realizarás una **defensa técnica de 10 a 15 minutos** con el comité: explicarás tu solución, tus decisiones de diseño, los problemas encontrados y cómo los resolviste. El detalle de cada nivel de desempeño está en la rúbrica del PDF.
- 
----
- 
 ## Problemas frecuentes
  
 **`remote: Permission to ... denied` o error 403 al hacer push**
@@ -169,7 +143,7 @@ git branch --show-current
  
 ## Contacto
  
-Ante cualquier duda durante la prueba, escribe al equipo evaluador: **[POR CONFIRMAR: correo o canal de contacto]**.
+Ante cualquier duda durante la prueba, escribe al equipo evaluador: Darwin Muñoz darwin.munoz@rs2mining.com, Edward Guzmán edward.guzman@rs2mining.com
  
 ¡Éxito! 
  
