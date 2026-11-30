@@ -15,8 +15,7 @@ En este repositorio encontrarás todo lo necesario para resolver el desafío: un
 ├── README.md        ← este archivo (no modificar)
 ├── docs/            ← especificación técnica en PDF (no modificar)
 └── data/
-    ├── images/      ← imágenes a segmentar (no modificar)
-    └── masks/       ← máscaras de referencia, si se proveen (no modificar)
+    └── images/      ← imágenes a segmentar, en las subcarpetas "Video 1" y "Video 2" (no modificar)
 ```
  
 ---
@@ -78,7 +77,7 @@ Desarrolla un proyecto limpio y modular que cumpla con estas cinco etapas:
  
 | #   | Etapa                     | Qué se espera                                                                                                                                                                                              |
 | --- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Carga y validación**    | Leer todas las imágenes de `data/images/` con rutas relativas o argumentos de línea de comandos. Validar formato, dimensiones, canales y profundidad de bits. Un archivo ilegible no debe detener el lote. |
+| 1   | **Carga y validación**    | Leer todas las imágenes de `data/images/` (incluidas sus subcarpetas) con rutas relativas o argumentos de línea de comandos. Validar formato, dimensiones, canales y profundidad de bits. Un archivo ilegible no debe detener el lote. |
 | 2   | **Preprocesamiento**      | Aplicar lo que las imágenes requieran (conversión de color, filtrado de ruido, corrección de iluminación, morfología, etc.) y justificarlo.                                                                |
 | 3   | **Segmentación**          | Implementar al menos un método de tu elección. Los parámetros deben ser configurables.                                                                                                                     |
 | 4   | **Resultados y análisis** | Guardar en `output/`, por cada imagen, la máscara y un *overlay* sobre la original. Generar un resumen `.csv` o `.json` con métricas por imagen (área segmentada %, número de regiones, etc.).             |
@@ -92,6 +91,7 @@ Desarrolla un proyecto limpio y modular que cumpla con estas cinco etapas:
 ├── README.md            (no modificar)
 ├── docs/                (no modificar)
 ├── data/                (no modificar)
+│   └── images/
 ├── src/                 ← tu código
 ├── output/              ← máscaras, overlays y resumen de métricas
 ├── CMakeLists.txt       ← Librerias usadas
