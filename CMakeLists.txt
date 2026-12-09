@@ -8,24 +8,26 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Busco las bibliotecas que son necesarias de OpenCV par las imag
+# Buscar bibliotecas necesarias de OpenCV
 find_package(OpenCV REQUIRED COMPONENTS
     core
     imgproc
     imgcodecs
 )
 
-# creo el ejecutable
+# Crear el ejecutable
 add_executable(rs2m_segmenter
     src/main.cpp
+    src/ImageLoader.cpp
 )
 
 # Directorios de cabeceras
 target_include_directories(rs2m_segmenter PRIVATE
+    include
     ${OpenCV_INCLUDE_DIRS}
 )
 
-# Vinculo bibliotecas
+# Vincular bibliotecas
 target_link_libraries(rs2m_segmenter PRIVATE
     ${OpenCV_LIBS}
 )
@@ -34,3 +36,4 @@ target_link_libraries(rs2m_segmenter PRIVATE
 if(MSVC)
     target_compile_options(rs2m_segmenter PRIVATE /W4 /permissive-)
 endif()
+
