@@ -1,0 +1,13 @@
+# Directorios de compilacion
+build/
+cmake-build-*/
+
+# Configuracion local del editor
+.vscode/
+.vs/
+
+# Archivos temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
