@@ -42,6 +42,24 @@ Un área mayor no demuestra una segmentación más precisa. En `001773` y `00179
 
 No se proporcionaron máscaras de referencia: no se calculan IoU, Dice, precisión ni sensibilidad. Para una evaluación rigurosa se requieren anotaciones revisadas, separación por secuencias de ajuste y prueba, métricas por caso y pruebas con otras cámaras y condiciones. Como mejoras, estudiar segmentación por semillas y reconstrucción geodésica, descriptores de forma y seguimiento temporal con rechazo de detecciones inciertas; si se dispone de datos etiquetados, comparar con un modelo supervisado. Ninguna de estas alternativas garantiza eliminar reflejos de color y forma indistinguibles.
 
+## Validación final
+
+Se compiló desde una carpeta nueva con CMake en modo Release y OpenCV 4.6.0, y se procesaron las 28 imágenes con cada valor de `--value-min` 25, 35 y 45, sin errores. Los resultados oficiales de `output/` se mantuvieron con V=35. La nueva ejecución con V=35 produjo máscaras idénticas a las oficiales. Se comprobó en las 28 imágenes: dimensiones y tipos, valores binarios de máscara, dimensiones y contenido de los overlays, correspondencia única con el CSV, área en píxeles y porcentaje, número de componentes y tiempo no negativo. El tiempo puede variar entre ejecuciones.
+
+Sensibilidad: media del porcentaje segmentado por imagen en cada video (no es precisión):
+
+| V mínimo | Video 1 | Video 2 |
+|---|---:|---:|
+| 25 | 1,469994 % | 1,689894 % |
+| 35 | 1,308452 % | 1,589237 % |
+| 45 | 1,131535 % | 1,368240 % |
+
+Las medias disminuyen al subir el umbral; en imágenes individuales el comportamiento no necesariamente es monótono porque puede cambiar la componente elegida. La comparación no determina cuál umbral es más preciso sin anotaciones de referencia.
+
+En un lote temporal con una imagen válida, un archivo ilegible y una imagen de un canal, se procesó la válida, se informaron las otras dos y el programa devolvió código 1. Una ruta inexistente, `--value-min` negativo, superior a 255, no numérico, decimal o sin valor también devolvieron código 1; se rechazó igualmente la salida dentro de la entrada.
+
+La guía exige código, resultados, documentación, rama propia y publicación. Los entregables técnicos y la declaración de IA están presentes; la exposición oral y la comprobación de publicación en GitHub corresponden al proceso de entrega y no se demuestran con estas pruebas locales. Los fallos visuales y la falta de máscaras de referencia se describen arriba.
+
 ## Asistencia
 
 Se utilizó el asistente de IA OpenAI para implementar el código.
