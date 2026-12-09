@@ -4,7 +4,7 @@ Bienvenido/a a la prueba técnica del área de **Automatización y Visión Artif
  
 En este repositorio encontrarás todo lo necesario para resolver el desafío: un conjunto de imágenes y la especificación técnica completa. Tu tarea es desarrollar un módulo reproducible que **segmente las imágenes provistas**, documentar tu solución y entregarla haciendo **push a una rama con tu nombre**.
  
->  La especificación oficial, con la rúbrica de evaluación, está en [`docs/RS2M_Prueba_Tecnica_Segmentacion_R01.pdf`](docs/RS2M_Prueba_Tecnica_Segmentacion_R01.pdf). Si hay alguna diferencia entre este README y el PDF, prevalece el PDF.
+>  La guía oficial del candidato, con la rúbrica de evaluación, está en [`Docs/RS2M_Guia_Candidato_Segmentacion_R02.pdf`](Docs/RS2M_Guia_Candidato_Segmentacion_R02.pdf).
  
 ---
  
@@ -13,7 +13,7 @@ En este repositorio encontrarás todo lo necesario para resolver el desafío: un
 ```
 .
 ├── README.md        ← este archivo (no modificar)
-├── docs/            ← especificación técnica en PDF (no modificar)
+├── Docs/            ← guía del candidato en PDF (no modificar)
 └── data/
     └── images/      ← imágenes a segmentar, en las subcarpetas "Video 1" y "Video 2" (no modificar)
 ```
@@ -27,7 +27,7 @@ En este repositorio encontrarás todo lo necesario para resolver el desafío: un
 3. Verifica que tienes:
    - Git instalado (`git --version`).
    - Autenticación en GitHub configurada: [SSH](https://docs.github.com/es/authentication/connecting-to-github-with-ssh) o [Personal Access Token](https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
-   - Un compilador **C++17** con **CMake** y **OpenCV**.
+   - Un compilador **C++17** con **CMake**
 ---
  
 ## Flujo de trabajo
@@ -89,11 +89,11 @@ Desarrolla un proyecto limpio y modular que cumpla con estas cinco etapas:
 ```
 .
 ├── README.md            (no modificar)
-├── docs/                (no modificar)
+├── Docs/                (no modificar)
 ├── data/                (no modificar)
 │   └── images/
 ├── src/                 ← tu código
-├── output/              ← máscaras, overlays y resumen de métricas
+├── output/              ← máscaras, overlays 
 ├── CMakeLists.txt       ← Librerias usadas
 ├── .gitignore
 └── SOLUCION.md          ← tu documentación
@@ -114,7 +114,7 @@ Desarrolla un proyecto limpio y modular que cumpla con estas cinco etapas:
  
 -  Trabaja **solo** en tu rama `candidato/nombre-apellido`.
    No hagas push a `main` ni a ramas de otros candidatos.
--  No modifiques `README.md`, `docs/` ni `data/`.
+-  No modifiques `README.md`, `Docs/` ni `data/`.
 -  No uses `git push --force` ni reescribas el historial ya publicado.
 -  No abras *Pull Requests* hacia `main` salvo que el comité lo indique.
 -  No subas entornos virtuales (`venv/`, `.venv/`), carpetas de compilación (`build/`), cachés (`__pycache__/`) ni archivos pesados innecesarios.
