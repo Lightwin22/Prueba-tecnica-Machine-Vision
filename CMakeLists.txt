@@ -19,6 +19,8 @@ find_package(OpenCV REQUIRED COMPONENTS
 add_executable(rs2m_segmenter
     src/main.cpp
     src/ImageLoader.cpp
+    src/Preprocessor.cpp
+    src/Segmenter.cpp
 )
 
 # Directorios de cabeceras
