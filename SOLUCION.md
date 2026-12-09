@@ -60,6 +60,21 @@ En un lote temporal con una imagen válida, un archivo ilegible y una imagen de 
 
 La guía exige código, resultados, documentación, rama propia y publicación. Los entregables técnicos y la declaración de IA están presentes; la exposición oral y la comprobación de publicación en GitHub corresponden al proceso de entrega y no se demuestran con estas pruebas locales. Los fallos visuales y la falta de máscaras de referencia se describen arriba.
 
+## Evaluación experimental de PCA e histéresis
+
+Se probó una variante aislada en las 28 imágenes: PCA estima el eje longitudinal de la componente inicial, una franja alrededor del eje limita candidatos laterales y la histéresis conserva píxeles rojos débiles conectados a semillas fuertes. La componente inicial es la de la versión oficial, por lo que una selección inicial incorrecta también afecta al eje estimado.
+
+| Resultado medio por imagen | Versión actual | PCA experimental |
+|---|---:|---:|
+| Área segmentada, Video 1 | 1,3085 % | 1,0797 % |
+| Área segmentada, Video 2 | 1,5892 % | 1,1425 % |
+| Tiempo de segmentación, Video 1 | 32,7 ms | 45,8 ms |
+| Tiempo de segmentación, Video 2 | 199,5 ms | 204,8 ms |
+
+Los tiempos corresponden a una ejecución consecutiva de cada versión y dependen del equipo y la carga. El área segmentada no es una medida de precisión: no hay máscaras de referencia. Visualmente, la variante reduce parte de la segmentación lateral en `Video 2/frame_001849`, pero también estrecha la máscara sobre el material en `Video 1/frame_001773` y `frame_001795`. En `Video 2/frame_002314` sigue seleccionando una estructura ajena; en algunos casos de Video 2 genera más de una región. Por estas limitaciones y la falta de mejora consistente, se descartó como reemplazo de la versión oficial.
+
+Los [mosaicos comparativos de Video 1](experimentos/pca_histeresis/comparacion_video_1.jpg) y [Video 2](experimentos/pca_histeresis/comparacion_video_2.jpg) muestran la versión actual sobre la experimental para cada grupo de imágenes. Las máscaras, overlays y CSV experimentales están en [resultados](experimentos/pca_histeresis/resultados/); el [CSV de la versión actual](experimentos/pca_histeresis/metricas_comparacion_actual.csv) corresponde a la ejecución usada para comparar tiempos. Los resultados oficiales permanecen en `output/`.
+
 ## Asistencia
 
 Se utilizó el asistente de IA OpenAI para implementar el código.
